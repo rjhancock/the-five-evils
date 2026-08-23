@@ -415,6 +415,10 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
 .quad td.term { background: color-mix(in srgb, var(--good) 7%, transparent); }
 .quad td { color: var(--text-soft); }
 .quad td.soft { color: var(--muted); font-size: .8125rem; }
+.quad .sub {
+  display: block; margin-top: 3px;
+  font-weight: 400; font-size: .75rem; color: var(--muted);
+}
 .quad tr.total td { font-weight: 700; font-size: 1rem; color: var(--accent); }
 .quad tr.total td.soft { font-weight: 600; font-size: .8125rem; color: var(--muted); }
 .quad tr.total td.term { color: var(--good); }
@@ -694,7 +698,10 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
           </div>
           <p class="card-note">
             3%, 6% and 12% are used because they divide 72 cleanly &mdash; this is arithmetic, not a
-            forecast. A sustained 12% return is well above the long-run average of the U.S. stock market.
+            forecast. The S&amp;P 500&rsquo;s compound annual return with dividends reinvested was about
+            <strong>10.0%</strong> over 1928&ndash;2025, and roughly 7% after inflation (NYU Stern
+            historical returns dataset, January 2026 update). A 12% figure is close to the simple average
+            of yearly returns, which overstates what money actually compounds to.
           </p>
         </div>
       </div>
@@ -804,7 +811,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
               </tr>
               <tr>
                 <th scope="row">To access it</th>
-                <td class="soft">Borrow at 5&ndash;15%, wait 6 months</td>
+                <td class="soft">Borrow at 5&ndash;8%, wait 6 months</td>
                 <td class="soft">Loan or withdrawal</td>
                 <td class="soft">Loan or withdrawal</td>
                 <td class="term soft">Roth IRA until 65</td>
@@ -816,7 +823,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
               </tr>
               <tr class="total">
                 <th scope="row">If you live to 65</th>
-                <td>$40,000</td>
+                <td>$39,180<span class="sub">$65,630 with dividends</span></td>
                 <td class="soft">Illustration required</td>
                 <td class="soft">Illustration required</td>
                 <td class="term">$143,647</td>
@@ -844,8 +851,11 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
           policy, underwritten and approved at standard rates, with the $48.83 difference growing at an
           assumed 9% a year compounded monthly &mdash; $20,509 contributed, $143,647 at 65. Rates of return
           are assumptions, not guarantees; a dividend interest rate is the investment factor in a
-          carrier&rsquo;s dividend formula, not a policy&rsquo;s return. Whole life&rsquo;s $40,000 at 65 is
-          carried over from the original illustration and is not independently sourced.
+          carrier&rsquo;s dividend formula, not a policy&rsquo;s return. Whole life&rsquo;s $39,180 is the
+          guaranteed cash value at 65 on a non-participating $100,000 policy ($891 a year); a
+          participating policy ($1,013 a year) is expected to reach about $65,630, and cash value first
+          appears around year 3 on both. Policy loans run 5&ndash;8% &mdash; the NAIC Model Policy Loan
+          Interest Rate Bill caps fixed-rate policy loans at 8%.
         </p>
       </div>
 
