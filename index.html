@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0e0d0c" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8451f'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='21' fill='%23fff' text-anchor='middle'%3E5%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.2 28.6 5.6v10.6c0 6.3-5.5 11.4-12.6 13.6C8.9 27.6 3.4 22.5 3.4 16.2V5.6Z' fill='%23b8451f'/%3E%3Cpath d='M11.6 8.4h9.2v3.3h-5.7l-.35 3.1a5.6 5.6 0 0 1 1.5-.2c3.2 0 5.6 2.1 5.6 5.2 0 3.3-2.6 5.6-6.3 5.6a9.7 9.7 0 0 1-4.6-1.1l.9-3.2c1.1.6 2.3 1 3.5 1 1.5 0 2.6-.8 2.6-2.1 0-1.4-1.2-2.2-3.1-2.2-.9 0-1.8.15-2.6.4Z' fill='%23fdf6f0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,16 +23,18 @@
   --surface-2:     #faf8f5;
   --text:          #17130f;
   --text-soft:     #4a4239;
-  --muted:         #776d61;
+  --muted:         #504941;
   --line:          #e2dcd2;
   --line-strong:   #cfc6b8;
 
-  --accent:        #b8451f;
+  --accent:        #813016;
   --accent-soft:   #f6e6df;
-  --gold:          #8a5d00;
+  --gold:          #644400;
   --gold-soft:     #fbeecd;
-  --good:          #1c6b4a;
+  --good:          #16543a;
   --good-soft:     #dff0e6;
+  --on-accent:     #ffffff;
+  --border-ui:     #998669;
 
   --shadow-sm: 0 1px 2px rgba(23,19,15,.06), 0 2px 6px rgba(23,19,15,.04);
   --shadow-md: 0 2px 4px rgba(23,19,15,.05), 0 12px 28px -12px rgba(23,19,15,.18);
@@ -56,16 +58,18 @@
     --surface-2:   #211e1b;
     --text:        #f4f0ea;
     --text-soft:   #d6cec3;
-    --muted:       #9c9287;
+    --muted:       #b4ada4;
     --line:        #2c2825;
     --line-strong: #3e3833;
 
-    --accent:      #ff7043;
+    --accent:      #ff906d;
     --accent-soft: #33170f;
     --gold:        #f0b429;
     --gold-soft:   #322408;
     --good:        #5bd394;
     --good-soft:   #0f2a1e;
+    --on-accent:   #0e0d0c;
+    --border-ui:   #6b6158;
 
     --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
     --shadow-md: 0 2px 4px rgba(0,0,0,.4), 0 18px 40px -16px rgba(0,0,0,.7);
@@ -79,16 +83,18 @@
   --surface-2:   #211e1b;
   --text:        #f4f0ea;
   --text-soft:   #d6cec3;
-  --muted:       #9c9287;
+  --muted:       #b4ada4;
   --line:        #2c2825;
   --line-strong: #3e3833;
 
-  --accent:      #ff7043;
+  --accent:      #ff906d;
   --accent-soft: #33170f;
   --gold:        #f0b429;
   --gold-soft:   #322408;
   --good:        #5bd394;
   --good-soft:   #0f2a1e;
+  --on-accent:   #0e0d0c;
+  --border-ui:   #6b6158;
 
   --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
   --shadow-md: 0 2px 4px rgba(0,0,0,.4), 0 18px 40px -16px rgba(0,0,0,.7);
@@ -130,7 +136,7 @@ a { color: inherit; }
 
 .skip {
   position: absolute; left: 12px; top: -60px; z-index: 200;
-  background: var(--accent); color: #fff; padding: 10px 16px;
+  background: var(--accent); color: var(--on-accent); padding: 10px 16px;
   border-radius: 0 0 var(--r-sm) var(--r-sm); font-weight: 600; font-size: .875rem;
   text-decoration: none; transition: top .15s ease;
 }
@@ -141,6 +147,41 @@ a { color: inherit; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  cursor: help;
+}
+
+/* Plain-language summary (WCAG 3.1.5) */
+.plain ul { margin-top: 8px; }
+.plain li {
+  display: flex; gap: 12px; padding: 10px 0;
+  font-size: 1.0625rem; line-height: 1.6; color: var(--text-soft);
+  max-width: 72ch;
+}
+.plain li::before {
+  content: ""; flex: none; width: 7px; height: 7px; margin-top: 11px;
+  border-radius: 50%; background: var(--accent);
+}
+
+/* Glossary (WCAG 3.1.3, 3.1.4) */
+.glossary { margin: 0; border-top: 1px solid var(--line); }
+.glossary > div {
+  display: grid; grid-template-columns: 210px 1fr; gap: 20px;
+  padding: 14px 24px; border-bottom: 1px solid var(--line);
+}
+.glossary > div:last-child { border-bottom: 0; }
+.glossary dt { font-weight: 600; font-size: .9375rem; color: var(--text); }
+.glossary dt span { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); margin-top: 2px; }
+.glossary dd {
+  margin: 0; max-width: 72ch;
+  font-size: .9375rem; line-height: 1.6; color: var(--text-soft);
+}
+@media (max-width: 700px) {
+  .glossary > div { grid-template-columns: 1fr; gap: 5px; }
 }
 
 /* ============================================================
@@ -161,13 +202,10 @@ a { color: inherit; }
   display: inline-flex; align-items: center; gap: 10px;
   text-decoration: none; flex: none; font-weight: 600;
 }
-.brand-mark {
-  display: grid; place-items: center;
-  width: 30px; height: 30px; border-radius: 8px;
-  background: var(--accent); color: #fff;
-  font-family: var(--display); font-size: 19px; line-height: 1;
-  padding-bottom: 2px;
-}
+.brand-mark { flex: none; display: block; width: 27px; height: 27px; color: var(--accent); }
+.brand-mark svg { display: block; width: 100%; height: 100%; }
+.brand-mark .plate { fill: currentColor; }
+.brand-mark .numeral { fill: var(--bg); }
 .brand-name { font-size: .95rem; letter-spacing: -.01em; white-space: nowrap; }
 
 .nav-links {
@@ -187,14 +225,14 @@ a { color: inherit; }
   transition: color .15s ease, background .15s ease;
 }
 .nav-links a:hover { color: var(--text); background: var(--bg-alt); }
-.nav-links a[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+.nav-links a[aria-current] { color: var(--accent); background: var(--accent-soft); }
 
 .theme-btn {
   flex: none; margin-left: 4px;
   display: grid; place-items: center;
   width: 36px; height: 36px; padding: 0;
   background: var(--surface); color: var(--text-soft);
-  border: 1px solid var(--line); border-radius: 10px;
+  border: 1px solid var(--border-ui); border-radius: 10px;
   cursor: pointer;
   transition: color .15s ease, border-color .15s ease, transform .15s ease;
 }
@@ -216,13 +254,12 @@ a { color: inherit; }
 /* ============================================================
    Hero
    ============================================================ */
-.hero { position: relative; overflow: hidden; padding: clamp(56px, 9vw, 104px) 0 clamp(40px, 6vw, 64px); }
-.hero::before {
-  content: ""; position: absolute; inset: -30% -10% auto -10%; height: 620px;
-  background:
-    radial-gradient(46% 52% at 22% 8%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 68%),
-    radial-gradient(40% 46% at 88% 0%, color-mix(in srgb, var(--gold) 17%, transparent), transparent 66%);
-  pointer-events: none;
+/* Solid background by design: a gradient here makes text contrast
+   indeterminate to auditing tools, so the hero uses one flat token. */
+.hero {
+  position: relative; overflow: hidden;
+  padding: clamp(56px, 9vw, 104px) 0 clamp(40px, 6vw, 64px);
+  background: var(--bg);
 }
 .hero > * { position: relative; }
 
@@ -257,9 +294,9 @@ a { color: inherit; }
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
 }
 .btn svg { width: 15px; height: 15px; }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: var(--shadow-sm); }
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-sm); }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border-ui); }
 .btn-ghost:hover { background: var(--surface); border-color: var(--muted); }
 
 /* Evil strip */
@@ -280,12 +317,20 @@ a { color: inherit; }
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .evil:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-md); }
-.evil-num {
+.evils { counter-reset: evil; }
+.evils li { counter-increment: evil; }
+.evil::before {
+  content: counter(evil);
+  display: block;
   font-family: var(--display); font-size: 2.4rem; line-height: 1;
-  color: var(--accent); opacity: .28;
+  color: var(--accent); opacity: .3;
 }
-.evil h3 { margin-top: 6px; font-family: var(--sans); font-weight: 600; font-size: 1.0625rem; letter-spacing: -.01em; }
-.evil p { margin-top: 5px; font-size: .8125rem; color: var(--muted); line-height: 1.45; }
+.evil-title {
+  display: block; margin-top: 6px;
+  font-family: var(--sans); font-weight: 600; font-size: 1.0625rem; letter-spacing: -.01em;
+  color: var(--text);
+}
+.evil p { margin-top: 5px; font-size: .8125rem; color: var(--muted); line-height: 1.5; }
 
 /* ============================================================
    Sections
@@ -313,12 +358,14 @@ a { color: inherit; }
 .card-head h3 { margin-top: 8px; font-size: 1.6rem; }
 .card-head p { margin-top: 8px; font-size: .875rem; color: var(--muted); }
 .card-body { padding: 22px 24px; }
+.card-body p { max-width: 72ch; }
 .card-note {
   padding: 14px 24px 16px; margin-top: auto;
   border-top: 1px solid var(--line);
-  font-size: .75rem; line-height: 1.5; color: var(--muted);
+  font-size: .8125rem; line-height: 1.6; color: var(--muted);
+  max-width: 72ch;
 }
-.stats-note { margin-top: 18px; font-size: .75rem; line-height: 1.5; color: var(--muted); }
+.stats-note { margin-top: 18px; font-size: .8125rem; line-height: 1.6; color: var(--muted); max-width: 72ch; }
 
 .grid { display: grid; gap: 20px; }
 .g-3 { grid-template-columns: repeat(3, 1fr); }
@@ -424,20 +471,23 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
 .quad tr.total td.term { color: var(--good); }
 
 /* When each policy lapses */
-.lapse { border-top: 1px solid var(--line); }
-.lapse li {
+.lapse { border-top: 1px solid var(--line); margin: 0; }
+.lapse > div {
   display: grid; grid-template-columns: 124px 1fr; gap: 18px;
   padding: 14px 24px; border-bottom: 1px solid var(--line);
-  font-size: .875rem; line-height: 1.55; color: var(--text-soft);
 }
-.lapse li:last-child { border-bottom: 0; }
-.lapse b {
+.lapse > div:last-child { border-bottom: 0; }
+.lapse dt {
   font-size: .6875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
   color: var(--accent); padding-top: 3px;
 }
-.lapse li.safe b { color: var(--good); }
+.lapse dd {
+  margin: 0; max-width: 72ch;
+  font-size: .875rem; line-height: 1.6; color: var(--text-soft);
+}
+.lapse > div.safe dt { color: var(--good); }
 @media (max-width: 700px) {
-  .lapse li { grid-template-columns: 1fr; gap: 5px; }
+  .lapse > div { grid-template-columns: 1fr; gap: 5px; }
 }
 
 .verdict {
@@ -518,10 +568,11 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">5</span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path class="plate" d="M16 2.2 28.6 5.6v10.6c0 6.3-5.5 11.4-12.6 13.6C8.9 27.6 3.4 22.5 3.4 16.2V5.6Z"/><path class="numeral" d="M11.6 8.4h9.2v3.3h-5.7l-.35 3.1a5.6 5.6 0 0 1 1.5-.2c3.2 0 5.6 2.1 5.6 5.2 0 3.3-2.6 5.6-6.3 5.6a9.7 9.7 0 0 1-4.6-1.1l.9-3.2c1.1.6 2.3 1 3.5 1 1.5 0 2.6-.8 2.6-2.1 0-1.4-1.2-2.2-3.1-2.2-.9 0-1.8.15-2.6.4Z"/></svg></span>
       <span class="brand-name">The 5 Evils</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
+      <a href="#plain">Plain English</a>
       <a href="#mission">Mission</a>
       <a href="#jobs">Jobs</a>
       <a href="#banks">Banks</a>
@@ -529,8 +580,10 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
       <a href="#insurance">Insurance</a>
       <a href="#blueprint">Blueprint</a>
       <a href="#join">Join</a>
+      <a href="#glossary">Glossary</a>
     </nav>
-    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
+    <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false"
+            aria-label="Use dark color theme">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.9 6.9 0 0 0 11.1 11.1Z"/></svg>
     </button>
@@ -559,40 +612,55 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
 
       <ol class="evils">
         <li><a class="evil reveal" href="#jobs">
-          <div class="evil-num">1</div>
-          <h3>Jobs</h3>
+          <span class="evil-title">Jobs</span>
           <p>Just Over Broke &mdash; trading hours with no ownership.</p>
         </a></li>
         <li><a class="evil reveal" href="#banks">
-          <div class="evil-num">2</div>
-          <h3>Banks</h3>
+          <span class="evil-title">Banks</span>
           <p>The Rule of 72 compounds &mdash; for whoever holds the money.</p>
         </a></li>
         <li><a class="evil reveal" href="#credit">
-          <div class="evil-num">3</div>
-          <h3>Credit Cards</h3>
+          <span class="evil-title">Credit Cards</span>
           <p>22% average rate &mdash; and 15 years to clear $3,000 on minimums.</p>
         </a></li>
         <li><a class="evil reveal" href="#insurance">
-          <div class="evil-num">4</div>
-          <h3>Insurance</h3>
+          <span class="evil-title">Insurance</span>
           <p>Whole life premiums buying a fraction of the protection.</p>
         </a></li>
         <li><a class="evil reveal" href="#blueprint">
-          <div class="evil-num">5</div>
-          <h3>Pawn</h3>
+          <span class="evil-title">Pawn</span>
           <p>Borrowing against what you already own, at the worst moment.</p>
         </a></li>
       </ol>
     </div>
   </section>
 
+  <!-- ===================== PLAIN LANGUAGE ===================== -->
+  <section class="section" id="plain" aria-labelledby="plain-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Plain English</p>
+        <h2 id="plain-h">The whole page in short sentences.</h2>
+        <p>Everything below is explained again in more detail. If you only read one part, read this one.</p>
+      </div>
+      <ul class="plain">
+        <li>A job pays you only while you work. If you stop, the money stops.</li>
+        <li>Money grows faster at a higher rate. To see how long it takes to double, divide 72 by the rate.</li>
+        <li>Credit cards now charge about 22% a year. If you pay only the smallest amount due, a $3,000 debt takes 15 years and costs $4,467 in interest.</li>
+        <li>Some life insurance costs a lot and pays out a little. It can also end early if the money inside it runs out.</li>
+        <li>Term life insurance costs less for the same protection. You can invest the money you save.</li>
+        <li>Do it in this order: protect your income first, write a will, save an emergency fund, then invest.</li>
+        <li>No one can promise you a rate of return. Ask for the numbers in writing before you sign.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ===================== MISSION ===================== -->
-  <section class="section tint" id="mission">
+  <section class="section tint" id="mission" aria-labelledby="mission-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Our mission</p>
-        <h2>Properly protected. Debt free. Financially independent.</h2>
+        <h2 id="mission-h">Properly protected. Debt free. Financially independent.</h2>
         <p>That is the whole assignment &mdash; for every family we sit down with. Here is what we are up against.</p>
       </div>
       <div class="stats">
@@ -618,11 +686,11 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
   </section>
 
   <!-- ===================== JOBS ===================== -->
-  <section class="section" id="jobs">
+  <section class="section" id="jobs" aria-labelledby="jobs-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Evil no. 1 &mdash; Jobs</p>
-        <h2>A job pays you once. An opportunity pays you again.</h2>
+        <h2 id="jobs-h">A job pays you once. An opportunity pays you again.</h2>
       </div>
       <div class="duel">
         <div class="duel-card duel-a reveal">
@@ -645,11 +713,11 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
   </section>
 
   <!-- ===================== BANKS ===================== -->
-  <section class="section tint" id="banks">
+  <section class="section tint" id="banks" aria-labelledby="banks-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Evil no. 2 &mdash; Banks</p>
-        <h2>The Rule of 72 &mdash; sometimes called &ldquo;the bankers&rsquo; rule.&rdquo;</h2>
+        <h2 id="banks-h">The Rule of 72 &mdash; sometimes called &ldquo;the bankers&rsquo; rule.&rdquo;</h2>
         <p>Divide 72 by your rate of return to find the years it takes money to double. Banks have always known this. Most families were never told.</p>
       </div>
       <div class="grid g-2-wide">
@@ -698,7 +766,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
           </div>
           <p class="card-note">
             3%, 6% and 12% are used because they divide 72 cleanly &mdash; this is arithmetic, not a
-            forecast. The S&amp;P 500&rsquo;s compound annual return with dividends reinvested was about
+            forecast. The <abbr title="Standard &amp; Poor&rsquo;s 500 stock index">S&amp;P 500</abbr>&rsquo;s compound annual return with dividends reinvested was about
             <strong>10.0%</strong> over 1928&ndash;2025, and roughly 7% after inflation (NYU Stern
             historical returns dataset, January 2026 update). A 12% figure is close to the simple average
             of yearly returns, which overstates what money actually compounds to.
@@ -709,11 +777,11 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
   </section>
 
   <!-- ===================== CREDIT CARDS ===================== -->
-  <section class="section" id="credit">
+  <section class="section" id="credit" aria-labelledby="credit-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Evil no. 3 &mdash; Credit cards</p>
-        <h2>Pay the minimum on $3,000 and you repay $7,467.</h2>
+        <h2 id="credit-h">Pay the minimum on $3,000 and you repay $7,467.</h2>
         <p>The same arithmetic that builds wealth quietly dismantles it &mdash; only now it runs at 22%.</p>
       </div>
       <div class="grid g-2">
@@ -727,13 +795,13 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
             <li class="hi">Total interest paid <span class="row-val">$4,467</span></li>
             <li class="hi">Total repaid on $3,000 <span class="row-val">$7,467</span></li>
             <li>Late fee &mdash; first / repeat <span class="row-val">$32 / $43</span></li>
-            <li class="era">Over-the-limit fee &mdash; practically gone since the CARD Act <span class="row-val">&asymp;$0</span></li>
+            <li class="era">Over-the-limit fee &mdash; practically gone since the <abbr title="Credit Card Accountability Responsibility and Disclosure Act of 2009">CARD Act</abbr> <span class="row-val">&asymp;$0</span></li>
             <li>Cards per consumer <span class="row-val">3.7</span></li>
           </ul>
           <p class="card-note">
             Rate: Federal Reserve G.19, accounts assessed interest, Q2 2026. Payoff assumes the minimum
             most issuers use today &mdash; 1% of the balance plus accrued interest, with a $25 floor.
-            Late fees are the Regulation Z safe harbor for a first and a repeat violation; the CFPB&rsquo;s
+            Late fees are the Regulation Z safe harbor for a first and a repeat violation; the <abbr title="Consumer Financial Protection Bureau">CFPB</abbr>&rsquo;s
             $8 cap was vacated in April 2025 and never took effect.
           </p>
         </div>
@@ -759,11 +827,11 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
   </section>
 
   <!-- ===================== INSURANCE ===================== -->
-  <section class="section tint" id="insurance">
+  <section class="section tint" id="insurance" aria-labelledby="insurance-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Evil no. 4 &mdash; Insurance</p>
-        <h2>Same $100 a month. Four very different families.</h2>
+        <h2 id="insurance-h">Same $100 a month. Four very different families.</h2>
         <p>A 30-year-old male, one hundred dollars a month, and four ways to spend it. Every column below
           is capped at that same $100 &mdash; and only two of them can tell you what you will actually have at 65.</p>
       </div>
@@ -780,7 +848,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
                 <th scope="col"><span class="visually-hidden">Measure</span></th>
                 <th scope="col" class="h-perm">Whole Life</th>
                 <th scope="col" class="h-perm">Universal Life</th>
-                <th scope="col" class="h-perm">Indexed UL</th>
+                <th scope="col" class="h-perm"><abbr title="Indexed Universal Life">Indexed UL</abbr></th>
                 <th scope="col" class="h-term">35-Yr Term + Invest</th>
               </tr>
             </thead>
@@ -814,7 +882,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
                 <td class="soft">Borrow at 5&ndash;8%, wait 6 months</td>
                 <td class="soft">Loan or withdrawal</td>
                 <td class="soft">Loan or withdrawal</td>
-                <td class="term soft">Roth IRA until 65</td>
+                <td class="term soft"><abbr title="Individual Retirement Arrangement">Roth IRA</abbr> until 65</td>
               </tr>
               <tr class="total">
                 <th scope="row">If you die at 65</th>
@@ -854,7 +922,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
           carrier&rsquo;s dividend formula, not a policy&rsquo;s return. Whole life&rsquo;s $39,180 is the
           guaranteed cash value at 65 on a non-participating $100,000 policy ($891 a year); a
           participating policy ($1,013 a year) is expected to reach about $65,630, and cash value first
-          appears around year 3 on both. Policy loans run 5&ndash;8% &mdash; the NAIC Model Policy Loan
+          appears around year 3 on both. Policy loans run 5&ndash;8% &mdash; the <abbr title="National Association of Insurance Commissioners">NAIC</abbr> Model Policy Loan
           Interest Rate Bill caps fixed-rate policy loans at 8%.
         </p>
       </div>
@@ -864,52 +932,52 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
           <p class="card-kicker">Read this part twice</p>
           <h3>When each of these lapses</h3>
         </div>
-        <ul class="lapse">
-          <li>
-            <b>Whole life</b>
-            <span>Pay every premium and the death benefit is guaranteed to the maturity date &mdash; age 95
+        <dl class="lapse">
+          <div>
+            <dt>Whole life</dt>
+            <dd>Pay every premium and the death benefit is guaranteed to the maturity date &mdash; age 95
               or 121, depending on the contract. Stop paying and you fall back on reduced paid-up coverage,
               extended term, or surrendering for whatever cash value has built. In practice roughly 12% of
               whole life policies lapse in the first year and another 10% in the second, which is why the
-              cash value you were shown rarely arrives.</span>
-          </li>
-          <li>
-            <b>Universal life</b>
-            <span>Lapses the moment cash value can no longer cover that month&rsquo;s cost of insurance and
+              cash value you were shown rarely arrives.</dd>
+          </div>
+          <div>
+            <dt>Universal life</dt>
+            <dd>Lapses the moment cash value can no longer cover that month&rsquo;s cost of insurance and
               administrative charges. Three forces push it there: under-funding, the cost of insurance
               climbing every year as you age, and a crediting rate that falls. The illustration runs on the
               declared 3&ndash;5%; the contract only promises 2&ndash;3%. The gap between those two numbers
-              is the policy&rsquo;s entire risk.</span>
-          </li>
-          <li>
-            <b>Indexed UL</b>
-            <span>Same mechanism as universal life, with one extra trap: a 0% floor year protects you from a
+              is the policy&rsquo;s entire risk.</dd>
+          </div>
+          <div>
+            <dt><abbr title="Indexed Universal Life">Indexed UL</abbr></dt>
+            <dd>Same mechanism as universal life, with one extra trap: a 0% floor year protects you from a
               negative index credit, but the policy still deducts its charges that year, so flat markets
               drain cash value. Caps have fallen from 12&ndash;13% in 2019 to 8&ndash;9% today, so policies
               sold on the old caps are quietly missing their illustrations. A no-lapse guarantee rider holds
-              the policy in force only if the minimum premium is met every year.</span>
-          </li>
-          <li class="safe">
-            <b>Term + invest</b>
-            <span>Nothing internal can drain it, because there are no charges against a cash value &mdash;
+              the policy in force only if the minimum premium is met every year.</dd>
+          </div>
+          <div class="safe">
+            <dt>Term + invest</dt>
+            <dd>Nothing internal can drain it, because there are no charges against a cash value &mdash;
               there is no cash value. And it does not expire: at the end of the 35 years the policy
               exchanges for coverage at current-age rates with <strong>no proof of insurability</strong>,
               so a diagnosis in your fifties cannot cost you the coverage. The premium resets to your age
               at that point, which is the whole reason the invested difference matters &mdash; by 65 it is
               meant to be doing the job the policy used to do. The investment is a separate account in
-              your name that no carrier can lapse.</span>
-          </li>
-        </ul>
+              your name that no carrier can lapse.</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
   <!-- ===================== BLUEPRINT ===================== -->
-  <section class="section" id="blueprint">
+  <section class="section" id="blueprint" aria-labelledby="blueprint-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">The way out</p>
-        <h2>Build your financial house.</h2>
+        <h2 id="blueprint-h">Build your financial house.</h2>
         <p>Foundation first, then the walls, then the roof. In this order, for every family &mdash; including your own.</p>
       </div>
       <div class="grid g-2-wide">
@@ -923,7 +991,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
             <li>Get term life insurance (10, 20, 30, 35 years)</li>
             <li>Create a will</li>
             <li>Start an emergency fund</li>
-            <li>Start a Roth IRA</li>
+            <li>Start a <abbr title="Individual Retirement Arrangement">Roth IRA</abbr></li>
             <li>Start a college fund</li>
             <li>Learn how money works</li>
             <li>Set goals and have a plan</li>
@@ -952,11 +1020,11 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
   </section>
 
   <!-- ===================== JOIN ===================== -->
-  <section class="section tint" id="join">
+  <section class="section tint" id="join" aria-labelledby="join-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">For crusaders</p>
-        <h2>Getting started.</h2>
+        <h2 id="join-h">Getting started.</h2>
         <p>The business side is short. What you do after you start is what decides everything.</p>
       </div>
       <div class="grid g-2">
@@ -966,8 +1034,8 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
             <h3>Get licensed and get on the system</h3>
           </div>
           <ol class="steps">
-            <li>Submit your IBA &mdash; $99.00</li>
-            <li>$25 / month POL (Primerica Online)</li>
+            <li>Submit your <abbr title="Independent Business Application">IBA</abbr> &mdash; $99.00</li>
+            <li>$25 / month <abbr title="Primerica Online">POL</abbr> (Primerica Online)</li>
           </ol>
           <p class="verdict" style="background:var(--gold-soft)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--gold)"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/></svg>
@@ -996,9 +1064,51 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
   </section>
 </main>
 
+  <!-- ===================== GLOSSARY ===================== -->
+  <section class="section" id="glossary" aria-labelledby="glossary-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Definitions</p>
+        <h2 id="glossary-h">Every term on this page, in plain words.</h2>
+        <p>Financial writing hides behind its own vocabulary. Here is all of it, spelled out.</p>
+      </div>
+      <div class="card reveal">
+        <dl class="glossary">
+          <div><dt>Rule of 72</dt><dd>A shortcut for doubling time. Divide 72 by the yearly rate and you get roughly the number of years it takes money to double. At 6% that is 12 years.</dd></div>
+          <div><dt>Premium</dt><dd>What you pay the insurance company, usually every month.</dd></div>
+          <div><dt>Face amount</dt><dd>Also called the death benefit. The money the insurance company pays your family if you die while the policy is active.</dd></div>
+          <div><dt>Cash value</dt><dd>Savings that build up inside a permanent policy. It is not extra money on top of the death benefit &mdash; on most policies your family gets one or the other, not both.</dd></div>
+          <div><dt>Term insurance</dt><dd>Insurance that covers you for a set number of years. It has no cash value, so it costs much less for the same death benefit.</dd></div>
+          <div><dt>Whole life</dt><dd>Permanent insurance with a fixed premium and a guaranteed death benefit and cash value.</dd></div>
+          <div><dt>Universal life<span>Sometimes written UL</span></dt><dd>Permanent insurance with a flexible premium. The company credits interest at a rate it announces, and charges are taken out of the cash value each month.</dd></div>
+          <div><dt><abbr title="Indexed Universal Life">Indexed UL</abbr><span>Indexed Universal Life</span></dt><dd>Universal life where the interest credited follows a stock index, but only between a floor and a cap. A 0% floor means you are not credited a loss &mdash; but the policy still takes its charges that month.</dd></div>
+          <div><dt>Cap and floor</dt><dd>The most and least a policy will credit you in a year. A cap of 9% means that is all you get in a year the index rises 20%.</dd></div>
+          <div><dt>Lapse</dt><dd>When a policy ends because it was not paid for, or because the cash value inside it ran out. Coverage stops.</dd></div>
+          <div><dt>No-lapse guarantee</dt><dd>An add-on promising the policy will not lapse, as long as you pay at least a set minimum premium every year without fail.</dd></div>
+          <div><dt>Target premium</dt><dd>The payment level a policy is designed around. Pay less and the policy may not hold up over time.</dd></div>
+          <div><dt>Participating policy</dt><dd>A policy that may pay dividends. A non-participating one never does, so it only ever pays its guaranteed amounts.</dd></div>
+          <div><dt>Dividend interest rate</dt><dd>One number inside the formula a mutual insurer uses to set dividends. It is <strong>not</strong> the return on your policy, though it is often quoted as though it were.</dd></div>
+          <div><dt>Underwriting</dt><dd>The company&rsquo;s review of your health and history to decide what to charge you. Standard rates means you were approved at ordinary health, not better and not worse.</dd></div>
+          <div><dt>Proof of insurability</dt><dd>Having to prove you are healthy enough to be covered. When a policy renews or exchanges without it, a new illness cannot cost you the coverage.</dd></div>
+          <div><dt>Reduced paid-up<span>and extended term</span></dt><dd>Two fallbacks if you stop paying a whole life policy: keep a smaller death benefit forever, or keep the full amount for a limited time.</dd></div>
+          <div><dt>Policy loan</dt><dd>Borrowing against your own cash value. The company charges interest, and anything unpaid is taken out of the death benefit.</dd></div>
+          <div><dt>Minimum payment</dt><dd>The smallest amount a credit card will accept in a month. Paying only this is what stretches a small balance over many years.</dd></div>
+          <div><dt>Safe harbor<span>credit card fees</span></dt><dd>A fee amount the law treats as automatically allowed, so the issuer does not have to justify it.</dd></div>
+          <div><dt><abbr title="Credit Card Accountability Responsibility and Disclosure Act of 2009">CARD Act</abbr><span>2009</span></dt><dd>The federal law that limited credit card penalty fees and required you to opt in before an issuer could charge you for going over your limit.</dd></div>
+          <div><dt>Compound annual return</dt><dd>The single yearly rate that would have produced the actual growth over a period. It is lower than the simple average of yearly returns, and it is the one that matters for doubling.</dd></div>
+          <div><dt><abbr title="Individual Retirement Arrangement">Roth IRA</abbr></dt><dd>A retirement account you fund with money already taxed, so qualified withdrawals later are not taxed again.</dd></div>
+          <div><dt>PFSU</dt><dd>The Primerica training sessions new representatives are expected to attend.</dd></div>
+          <div><dt><abbr title="Independent Business Application">IBA</abbr><span>Independent Business Application</span></dt><dd>The form and one-time fee that start you as a Primerica representative.</dd></div>
+          <div><dt><abbr title="Primerica Online">POL</abbr><span>Primerica Online</span></dt><dd>Primerica&rsquo;s business system for representatives, billed monthly.</dd></div>
+          <div><dt>Override</dt><dd>A share of the business done by representatives you have brought in and help train.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
 <footer class="foot">
   <div class="wrap foot-inner">
-    <span class="foot-brand"><span class="brand-mark" aria-hidden="true">5</span> The 5 Evils</span>
+    <span class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path class="plate" d="M16 2.2 28.6 5.6v10.6c0 6.3-5.5 11.4-12.6 13.6C8.9 27.6 3.4 22.5 3.4 16.2V5.6Z"/><path class="numeral" d="M11.6 8.4h9.2v3.3h-5.7l-.35 3.1a5.6 5.6 0 0 1 1.5-.2c3.2 0 5.6 2.1 5.6 5.2 0 3.3-2.6 5.6-6.3 5.6a9.7 9.7 0 0 1-4.6-1.1l.9-3.2c1.1.6 2.3 1 3.5 1 1.5 0 2.6-.8 2.6-2.1 0-1.4-1.2-2.2-3.1-2.2-.9 0-1.8.15-2.6.4Z"/></svg></span> The 5 Evils</span>
     <p>Educational material for crusaders and the families they serve. Figures shown are illustrations used for teaching how money works &mdash; not a quote, an offer, or a guarantee of results. Statistics current as of August 2026; each figure is sourced where it appears.</p>
     <a class="to-top" href="#top">Back to top &uarr;</a>
   </div>
@@ -1017,11 +1127,26 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
   if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
 
   const toggle = document.getElementById('theme-toggle');
+  const resolved = () => root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light');
+
+  /* Keep the button's accessible name and pressed state truthful (WCAG 4.1.2). */
+  const syncToggle = () => {
+    const isDark = resolved() === 'dark';
+    toggle.setAttribute('aria-pressed', String(isDark));
+    toggle.setAttribute('aria-label', isDark ? 'Use light color theme' : 'Use dark color theme');
+  };
+  syncToggle();
+
   toggle.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = resolved() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem(KEY, next); } catch (e) { /* private mode */ }
+    syncToggle();
+  });
+
+  /* If the user has expressed no preference, follow the system and restate it. */
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (!root.hasAttribute('data-theme')) syncToggle();
   });
 
   /* ---------- Scroll spy ---------- */
@@ -1036,7 +1161,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
         if (!e.isIntersecting) return;
         links.forEach(a => a.removeAttribute('aria-current'));
         const active = links.find(a => a.getAttribute('href') === '#' + e.target.id);
-        if (active) active.setAttribute('aria-current', 'true');
+        if (active) active.setAttribute('aria-current', 'location');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(s => spy.observe(s));
