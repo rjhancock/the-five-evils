@@ -313,6 +313,12 @@ a { color: inherit; }
 .card-head h3 { margin-top: 8px; font-size: 1.6rem; }
 .card-head p { margin-top: 8px; font-size: .875rem; color: var(--muted); }
 .card-body { padding: 22px 24px; }
+.card-note {
+  padding: 14px 24px 16px; margin-top: auto;
+  border-top: 1px solid var(--line);
+  font-size: .75rem; line-height: 1.5; color: var(--muted);
+}
+.stats-note { margin-top: 18px; font-size: .75rem; line-height: 1.5; color: var(--muted); }
 
 .grid { display: grid; gap: 20px; }
 .g-3 { grid-template-columns: repeat(3, 1fr); }
@@ -542,7 +548,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
         <li><a class="evil reveal" href="#credit">
           <div class="evil-num">3</div>
           <h3>Credit Cards</h3>
-          <p>9&ndash;12 per household and 39 years of minimum payments.</p>
+          <p>22% average rate &mdash; and 15 years to clear $3,000 on minimums.</p>
         </a></li>
         <li><a class="evil reveal" href="#insurance">
           <div class="evil-num">4</div>
@@ -568,18 +574,23 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
       </div>
       <div class="stats">
         <div class="stat reveal">
-          <div class="stat-fig">6<small> out of 10</small></div>
-          <p>Workers live paycheck to paycheck &mdash; one missed check from a crisis.</p>
+          <div class="stat-fig">62<small>%</small></div>
+          <p>Of U.S. households live paycheck to paycheck &mdash; one missed check from a crisis.</p>
         </div>
         <div class="stat reveal">
-          <div class="stat-fig">68<small> million</small></div>
-          <p>Americans have no life insurance at all.</p>
+          <div class="stat-fig">74<small> million</small></div>
+          <p>Adults need life insurance and do not have it. Another 24 million do not have enough.</p>
         </div>
         <div class="stat reveal">
-          <div class="stat-fig">9&ndash;12</div>
-          <p>Credit cards in the average household, quietly compounding against them.</p>
+          <div class="stat-fig">$6,659</div>
+          <p>Average credit card balance per borrower &mdash; compounding at near-record rates.</p>
         </div>
       </div>
+      <p class="stats-note">
+        Sources: LendingClub / PYMNTS Paycheck-to-Paycheck report, 2026; LIMRA &amp; Life Happens
+        2026 Insurance Barometer Study (29% of adults need coverage, 9% need more);
+        Experian State of Credit Cards, 2026.
+      </p>
     </div>
   </section>
 
@@ -662,6 +673,10 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
               earning it, or paying it.
             </p>
           </div>
+          <p class="card-note">
+            3%, 6% and 12% are used because they divide 72 cleanly &mdash; this is arithmetic, not a
+            forecast. A sustained 12% return is well above the long-run average of the U.S. stock market.
+          </p>
         </div>
       </div>
     </div>
@@ -672,27 +687,34 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Evil no. 3 &mdash; Credit cards</p>
-        <h2>A $3,000 balance can cost $10,000 in interest.</h2>
-        <p>Pay the minimum and the same arithmetic that builds wealth quietly dismantles it.</p>
+        <h2>Pay the minimum on $3,000 and you repay $7,467.</h2>
+        <p>The same arithmetic that builds wealth quietly dismantles it &mdash; only now it runs at 22%.</p>
       </div>
       <div class="grid g-2">
         <div class="card reveal">
           <div class="card-head">
             <p class="card-kicker">The anatomy of one balance</p>
-            <h3>$3,000 at 9.8%</h3>
+            <h3>$3,000 at 22.15%</h3>
           </div>
           <ul class="rows">
-            <li>Paying the minimum <span class="row-val">39 years</span></li>
-            <li class="hi">Total interest paid <span class="row-val">$10,000</span></li>
-            <li class="hi">Late fee <span class="row-val">$39.00</span></li>
-            <li class="hi">Over-the-limit fee <span class="row-val">$39.00</span></li>
-            <li>Cards per household <span class="row-val">9&ndash;12</span></li>
+            <li>Paying the minimum <span class="row-val">15 years</span></li>
+            <li class="hi">Total interest paid <span class="row-val">$4,467</span></li>
+            <li class="hi">Total repaid on $3,000 <span class="row-val">$7,467</span></li>
+            <li>Late fee &mdash; first / repeat <span class="row-val">$32 / $43</span></li>
+            <li class="era">Over-the-limit fee &mdash; practically gone since the CARD Act <span class="row-val">&asymp;$0</span></li>
+            <li>Cards per consumer <span class="row-val">3.7</span></li>
           </ul>
+          <p class="card-note">
+            Rate: Federal Reserve G.19, accounts assessed interest, Q2 2026. Payoff assumes the minimum
+            most issuers use today &mdash; 1% of the balance plus accrued interest, with a $25 floor.
+            Late fees are the Regulation Z safe harbor for a first and a repeat violation; the CFPB&rsquo;s
+            $8 cap was vacated in April 2025 and never took effect.
+          </p>
         </div>
         <div class="card reveal">
           <div class="card-head">
             <p class="card-kicker">How we got here</p>
-            <h3>Seventy-five years of easy credit</h3>
+            <h3>Seventy-six years of easy credit</h3>
           </div>
           <ul class="rows">
             <li class="era">First credit card &mdash; Diner&rsquo;s Club <span class="row-val">1950</span></li>
@@ -700,9 +722,9 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
           </ul>
           <div class="card-body">
             <p style="font-size:.9375rem;color:var(--text-soft)">
-              In three generations, borrowing went from a signed note at the bank to a dozen open lines in a
-              kitchen drawer. Nothing about the math changed &mdash; only how easy it became to be on the
-              wrong side of it.
+              In three generations, borrowing went from a signed note at the bank to a card in every
+              wallet &mdash; 3.7 of them per consumer, carrying $6,659 on average. Nothing about the math
+              changed &mdash; only how easy it became to be on the wrong side of it.
             </p>
           </div>
         </div>
@@ -736,17 +758,23 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
             <tbody>
               <tr><td class="side-a">$100</td><td class="lab">Monthly</td><td class="side-b">$100</td></tr>
               <tr><td class="side-a">$100,000</td><td class="lab">Face amount</td><td class="side-b">$300,000</td></tr>
-              <tr><td class="side-a">Cash value starts year 3</td><td class="lab">Where it goes</td><td class="side-b">PAC: $55.87</td></tr>
-              <tr><td class="side-a">Borrow at 5&ndash;15%</td><td class="lab">The difference</td><td class="side-b">Invest: $44.13</td></tr>
+              <tr><td class="side-a">Cash value starts year 3</td><td class="lab">Where it goes</td><td class="side-b">PAC: $51.17</td></tr>
+              <tr><td class="side-a">Borrow at 5&ndash;15%</td><td class="lab">The difference</td><td class="side-b">Invest: $48.83</td></tr>
               <tr><td class="side-a">Wait 6 months</td><td class="lab">To access it</td><td class="side-b">Roth IRA until 65</td></tr>
-              <tr class="total"><td class="side-a">$100,000</td><td class="lab">If you die</td><td class="side-b">$430,160</td></tr>
-              <tr class="total"><td class="side-a">$40,000</td><td class="lab">If you live</td><td class="side-b">$130,160</td></tr>
+              <tr class="total"><td class="side-a">$100,000</td><td class="lab">If you die</td><td class="side-b">$443,647</td></tr>
+              <tr class="total"><td class="side-a">$40,000</td><td class="lab">If you live</td><td class="side-b">$143,647</td></tr>
             </tbody>
           </table>
         </div>
         <p class="verdict">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
           With whole life, the family gets one. With term and investing the difference, the family gets both.
+        </p>
+        <p class="card-note">
+          An illustration, not a quote. The invested difference is $48.83 a month for 35 years
+          (age 30 to 65) growing at an assumed 9% a year, compounded monthly &mdash; $20,509 contributed,
+          $143,647 at 65. Premiums vary by health, state, and underwriting, and no rate of return is
+          guaranteed. Get a current quote before relying on any figure here.
         </p>
       </div>
     </div>
@@ -769,10 +797,10 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
           <ol class="steps">
             <li>Get a free financial analysis</li>
             <li>Get term life insurance (10, 20, 30, 35 years)</li>
+            <li>Create a will</li>
             <li>Start an emergency fund</li>
             <li>Start a Roth IRA</li>
             <li>Start a college fund</li>
-            <li>Create a will</li>
             <li>Learn how money works</li>
             <li>Set goals and have a plan</li>
           </ol>
@@ -784,9 +812,9 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
           </div>
           <div class="card-body">
             <p style="font-size:.9375rem;color:var(--text-soft)">
-              Nothing above step two survives a bad year without protection in place. Insure the income first,
-              build the cushion second, then let the Rule of 72 work in your family&rsquo;s favor for as many
-              doublings as you have years to give it.
+              Nothing further down this list survives a bad year without protection in place. Insure the
+              income first, get the will in writing, build the cushion next &mdash; then let the Rule of 72
+              work in your family&rsquo;s favor for as many doublings as you have years to give it.
             </p>
           </div>
           <ul class="checks" style="border-top:1px solid var(--line)">
@@ -847,7 +875,7 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
 <footer class="foot">
   <div class="wrap foot-inner">
     <span class="foot-brand"><span class="brand-mark" aria-hidden="true">5</span> The 5 Evils</span>
-    <p>Educational material for crusaders and the families they serve. Figures shown are illustrations used for teaching how money works &mdash; not a quote, an offer, or a guarantee of results.</p>
+    <p>Educational material for crusaders and the families they serve. Figures shown are illustrations used for teaching how money works &mdash; not a quote, an offer, or a guarantee of results. Statistics current as of August 2026; each figure is sourced where it appears.</p>
     <a class="to-top" href="#top">Back to top &uarr;</a>
   </div>
 </footer>
