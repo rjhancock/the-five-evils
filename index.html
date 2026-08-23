@@ -401,22 +401,41 @@ td.empty { color: var(--line-strong); }
 .col-hot { background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--accent); font-weight: 600; }
 thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); }
 
-/* Versus table */
-.vs th, .vs td { text-align: center; }
-.vs th:first-child, .vs td:first-child,
-.vs th:last-child, .vs td:last-child { text-align: center; }
-.vs .lab {
+/* Multi-product comparison table */
+.quad { min-width: 780px; }
+.quad th, .quad td { text-align: center; font-size: .875rem; }
+.quad tbody th, .quad thead th:first-child { text-align: left; padding-left: 24px; }
+.quad tbody th {
+  white-space: nowrap; background: var(--surface-2); color: var(--muted);
   font-size: .6875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--muted); background: var(--surface-2); white-space: nowrap;
 }
-.vs .side-a { color: var(--text-soft); }
-.vs .side-b { color: var(--text-soft); }
-.vs tr.total td { font-weight: 700; font-size: 1.0625rem; }
-.vs tr.total .side-a { color: var(--accent); }
-.vs tr.total .side-b { color: var(--good); }
-.vs tr.total .lab { color: var(--text); }
-.vs thead th.h-a { color: var(--accent); font-size: .8125rem; letter-spacing: .04em; text-transform: none; }
-.vs thead th.h-b { color: var(--good); font-size: .8125rem; letter-spacing: .04em; text-transform: none; }
+.quad thead th { font-size: .8125rem; letter-spacing: .01em; text-transform: none; }
+.quad thead th.h-perm { color: var(--accent); }
+.quad thead th.h-term { color: var(--good); background: color-mix(in srgb, var(--good) 11%, transparent); }
+.quad td.term { background: color-mix(in srgb, var(--good) 7%, transparent); }
+.quad td { color: var(--text-soft); }
+.quad td.soft { color: var(--muted); font-size: .8125rem; }
+.quad tr.total td { font-weight: 700; font-size: 1rem; color: var(--accent); }
+.quad tr.total td.soft { font-weight: 600; font-size: .8125rem; color: var(--muted); }
+.quad tr.total td.term { color: var(--good); }
+
+/* When each policy lapses */
+.lapse { border-top: 1px solid var(--line); }
+.lapse li {
+  display: grid; grid-template-columns: 124px 1fr; gap: 18px;
+  padding: 14px 24px; border-bottom: 1px solid var(--line);
+  font-size: .875rem; line-height: 1.55; color: var(--text-soft);
+}
+.lapse li:last-child { border-bottom: 0; }
+.lapse b {
+  font-size: .6875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); padding-top: 3px;
+}
+.lapse li.safe b { color: var(--good); }
+@media (max-width: 700px) {
+  .lapse li { grid-template-columns: 1fr; gap: 5px; }
+}
+
 .verdict {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
   padding: 16px 24px; border-top: 1px solid var(--line);
@@ -737,45 +756,137 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Evil no. 4 &mdash; Insurance</p>
-        <h2>Same $100 a month. Very different family.</h2>
-        <p>A 30-year-old, one hundred dollars, and two completely different outcomes: buy whole life, or buy term and invest the difference.</p>
+        <h2>Same $100 a month. Four very different families.</h2>
+        <p>A 30-year-old male, one hundred dollars a month, and four ways to spend it. Every column below
+          is capped at that same $100 &mdash; and only two of them can tell you what you will actually have at 65.</p>
       </div>
       <div class="card reveal">
         <div class="card-head plain">
           <p class="card-kicker">Income protection &mdash; male, age 30</p>
-          <h3>Whole life vs. 35-year term</h3>
+          <h3>What $100 a month actually buys</h3>
         </div>
         <div class="table-scroll">
-          <table class="vs">
-            <caption>Every row is the same month, the same dollar, on two different plans.</caption>
+          <table class="quad">
+            <caption>Same premium, same month, same 30-year-old &mdash; four different products.</caption>
             <thead>
               <tr>
-                <th scope="col" class="h-a">Whole Life</th>
                 <th scope="col"><span class="visually-hidden">Measure</span></th>
-                <th scope="col" class="h-b">35-Year Term</th>
+                <th scope="col" class="h-perm">Whole Life</th>
+                <th scope="col" class="h-perm">Universal Life</th>
+                <th scope="col" class="h-perm">Indexed UL</th>
+                <th scope="col" class="h-term">35-Yr Term + Invest</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td class="side-a">$100</td><td class="lab">Monthly</td><td class="side-b">$100</td></tr>
-              <tr><td class="side-a">$100,000</td><td class="lab">Face amount</td><td class="side-b">$300,000</td></tr>
-              <tr><td class="side-a">Cash value starts year 3</td><td class="lab">Where it goes</td><td class="side-b">PAC: $51.17</td></tr>
-              <tr><td class="side-a">Borrow at 5&ndash;15%</td><td class="lab">The difference</td><td class="side-b">Invest: $48.83</td></tr>
-              <tr><td class="side-a">Wait 6 months</td><td class="lab">To access it</td><td class="side-b">Roth IRA until 65</td></tr>
-              <tr class="total"><td class="side-a">$100,000</td><td class="lab">If you die</td><td class="side-b">$443,647</td></tr>
-              <tr class="total"><td class="side-a">$40,000</td><td class="lab">If you live</td><td class="side-b">$143,647</td></tr>
+              <tr>
+                <th scope="row">Monthly outlay</th>
+                <td>$100</td><td>$100</td><td>$100</td>
+                <td class="term">$51.17 + $48.83</td>
+              </tr>
+              <tr>
+                <th scope="row">Death benefit it buys</th>
+                <td>$100,000</td><td>&asymp;$245,000</td><td>&asymp;$37,500</td>
+                <td class="term">$300,000</td>
+              </tr>
+              <tr>
+                <th scope="row">Cash value</th>
+                <td class="soft">Guaranteed, starts year 3</td>
+                <td class="soft">Current assumption</td>
+                <td class="soft">Index-linked, 0% floor</td>
+                <td class="term soft">None &mdash; you own the account</td>
+              </tr>
+              <tr>
+                <th scope="row">How it grows</th>
+                <td class="soft">Dividend rate 5.75&ndash;6.60%</td>
+                <td class="soft">Declared 3&ndash;5%, guaranteed 2&ndash;3%</td>
+                <td class="soft">Cap 8&ndash;9%, floor 0%</td>
+                <td class="term soft">Market, illustrated at 9%</td>
+              </tr>
+              <tr>
+                <th scope="row">To access it</th>
+                <td class="soft">Borrow at 5&ndash;15%, wait 6 months</td>
+                <td class="soft">Loan or withdrawal</td>
+                <td class="soft">Loan or withdrawal</td>
+                <td class="term soft">Roth IRA until 65</td>
+              </tr>
+              <tr class="total">
+                <th scope="row">If you die at 65</th>
+                <td>$100,000</td><td>&asymp;$245,000</td><td>&asymp;$37,500</td>
+                <td class="term">$443,647</td>
+              </tr>
+              <tr class="total">
+                <th scope="row">If you live to 65</th>
+                <td>$40,000</td>
+                <td class="soft">Illustration required</td>
+                <td class="soft">Illustration required</td>
+                <td class="term">$143,647</td>
+              </tr>
+              <tr>
+                <th scope="row">Can it lapse?</th>
+                <td class="soft">Only if you stop paying</td>
+                <td class="soft">Yes &mdash; charges outrun cash value</td>
+                <td class="soft">Yes &mdash; 0% years still charge</td>
+                <td class="term soft">No &mdash; it expires instead</td>
+              </tr>
             </tbody>
           </table>
         </div>
         <p class="verdict">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
-          With whole life, the family gets one. With term and investing the difference, the family gets both.
+          Three of these columns leave the family with one thing. Term and investing the difference leaves them both.
         </p>
         <p class="card-note">
-          The $51.17 premium is Primerica&rsquo;s rate for a 35-year term policy on a 30-year-old male
-          who completes underwriting and is approved at standard rates. The invested difference &mdash; $48.83
-          a month from age 30 to 65 &mdash; is shown growing at an assumed 9% a year, compounded monthly:
-          $20,509 contributed, $143,647 at 65. That rate of return is an assumption, not a guarantee.
+          Priced for a 30-year-old male, non-smoker, at current market rates and capped at $100 a month.
+          Whole life: $100,000 costs $88&ndash;105 a month. Universal life: $250,000 costs about $102 a
+          month, so $100 buys roughly $245,000. Indexed UL: the target premium for $100,000 is about $267
+          a month, so $100 is 38% of target &mdash; enough for roughly $37,500 fully funded, or $100,000
+          left deliberately under-funded and exposed to lapse. Term: Primerica&rsquo;s rate for a 35-year
+          policy, underwritten and approved at standard rates, with the $48.83 difference growing at an
+          assumed 9% a year compounded monthly &mdash; $20,509 contributed, $143,647 at 65. Rates of return
+          are assumptions, not guarantees; a dividend interest rate is the investment factor in a
+          carrier&rsquo;s dividend formula, not a policy&rsquo;s return. Whole life&rsquo;s $40,000 at 65 is
+          carried over from the original illustration and is not independently sourced.
         </p>
+      </div>
+
+      <div class="card reveal" style="margin-top:20px">
+        <div class="card-head">
+          <p class="card-kicker">Read this part twice</p>
+          <h3>When each of these lapses</h3>
+        </div>
+        <ul class="lapse">
+          <li>
+            <b>Whole life</b>
+            <span>Pay every premium and the death benefit is guaranteed to the maturity date &mdash; age 95
+              or 121, depending on the contract. Stop paying and you fall back on reduced paid-up coverage,
+              extended term, or surrendering for whatever cash value has built. In practice roughly 12% of
+              whole life policies lapse in the first year and another 10% in the second, which is why the
+              cash value you were shown rarely arrives.</span>
+          </li>
+          <li>
+            <b>Universal life</b>
+            <span>Lapses the moment cash value can no longer cover that month&rsquo;s cost of insurance and
+              administrative charges. Three forces push it there: under-funding, the cost of insurance
+              climbing every year as you age, and a crediting rate that falls. The illustration runs on the
+              declared 3&ndash;5%; the contract only promises 2&ndash;3%. The gap between those two numbers
+              is the policy&rsquo;s entire risk.</span>
+          </li>
+          <li>
+            <b>Indexed UL</b>
+            <span>Same mechanism as universal life, with one extra trap: a 0% floor year protects you from a
+              negative index credit, but the policy still deducts its charges that year, so flat markets
+              drain cash value. Caps have fallen from 12&ndash;13% in 2019 to 8&ndash;9% today, so policies
+              sold on the old caps are quietly missing their illustrations. A no-lapse guarantee rider holds
+              the policy in force only if the minimum premium is met every year.</span>
+          </li>
+          <li class="safe">
+            <b>Term + invest</b>
+            <span>Nothing internal can drain it, because there are no charges against a cash value &mdash;
+              there is no cash value. It simply ends when the 35 years end, by which point the mortgage
+              should be gone and the children grown. The invested difference is a separate account in your
+              name that no carrier can lapse.</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
