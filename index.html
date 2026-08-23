@@ -360,10 +360,10 @@ abbr[title] {
 .card-body { padding: 22px 24px; }
 .card-body p { max-width: 72ch; }
 .card-note {
-  padding: 14px 24px 16px; margin-top: auto;
+  padding: 16px 24px 18px; margin-top: auto;
   border-top: 1px solid var(--line);
   font-size: .8125rem; line-height: 1.6; color: var(--muted);
-  max-width: 72ch;
+  column-width: 42ch; column-gap: 40px;
 }
 .stats-note { margin-top: 18px; font-size: .8125rem; line-height: 1.6; color: var(--muted); max-width: 72ch; }
 
@@ -471,23 +471,31 @@ thead th.col-hot { color: var(--accent); background: color-mix(in srgb, var(--ac
 .quad tr.total td.term { color: var(--good); }
 
 /* When each policy lapses */
-.lapse { border-top: 1px solid var(--line); margin: 0; }
-.lapse > div {
-  display: grid; grid-template-columns: 124px 1fr; gap: 18px;
-  padding: 14px 24px; border-bottom: 1px solid var(--line);
+.lapse {
+  margin: 0; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(2, 1fr);
 }
-.lapse > div:last-child { border-bottom: 0; }
+.lapse > div {
+  padding: 18px 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.lapse > div:nth-child(2n+1) { border-right: 1px solid var(--line); }
+.lapse > div:nth-last-child(-n+2) { border-bottom: 0; }
 .lapse dt {
+  margin-bottom: 9px;
   font-size: .6875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--accent); padding-top: 3px;
+  color: var(--accent);
 }
 .lapse dd {
-  margin: 0; max-width: 72ch;
+  margin: 0;
   font-size: .875rem; line-height: 1.6; color: var(--text-soft);
 }
 .lapse > div.safe dt { color: var(--good); }
-@media (max-width: 700px) {
-  .lapse > div { grid-template-columns: 1fr; gap: 5px; }
+@media (max-width: 820px) {
+  .lapse { grid-template-columns: 1fr; }
+  .lapse > div:nth-child(2n+1) { border-right: 0; }
+  .lapse > div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .lapse > div:last-child { border-bottom: 0; }
 }
 
 .verdict {
